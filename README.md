@@ -1,31 +1,26 @@
-# Flight-Route-Optimization-using-Genetic-Algorithm
+# Flight route optimization with a genetic algorithm
 
-This project optimizes flight routes using Genetic Algorithms, focusing on reducing fuel consumption, enhancing efficiency, and adapting to real-time conditions.
+This academic simulation starts with 20 randomly generated routes between two cities. Each route gets a score based on distance, estimated fuel use, travel time and wind. The search uses tournament selection, crossover and mutation to explore new routes over 100 generations.
 
-Project Overview
+[FlightRouting.py](FlightRouting.py) contains the scoring functions, the genetic algorithm and the Flask app. The [web form](templates/main.html) sends the two cities and a date to `POST /calculate_route`.
 
-Traditional route planning methods often fail to account for dynamic factors like weather and air traffic. This project addresses these challenges by developing a robust system to optimize flight routes.
+## Try a route
 
-Key Features
+Run these commands in a Unix shell with Python 3 installed. Start the app from the repository root so it can find the three CSV files.
 
-	•	Data Processing: Loads and processes aircraft, airport, and weather data.
-	•	Route Optimization: Implements a Genetic Algorithm (GA) to find optimal routes considering distance, weather, and fuel consumption.
-	•	Fitness Function: Evaluates routes based on factors like total distance, weather impact, and fuel use.
-	•	Genetic Operations: Uses tournament selection, crossover, and mutation to evolve route solutions.
-	•	User Interface: A Flask web app allows users to input travel details and receive optimized routes.
+```sh
+git clone https://github.com/moonishaider/Flight-Route-Optimization-using-Genetic-Algorithm.git
+cd Flight-Route-Optimization-using-Genetic-Algorithm
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install flask numpy pandas
+python FlightRouting.py
+```
 
-Usage
+Open `http://127.0.0.1:5012` and try **Lahore to Karachi** on `2015-01-01`. The result uses four-letter city codes. Run the same search twice and the stopovers can change.
 
-	1.	Clone the repository.
-	2.	Install dependencies: pip install -r requirements.txt.
-	3.	Run the Flask app: python app.py.
-	4.	Access the interface at http://localhost:5000.
+Choose a date that appears in [weatherDataset.csv](weatherDataset.csv). The simulation reads a fixed set of wind observations and uses simplified airport codes and coordinates. Its scores are for comparing routes within the exercise.
 
-Future Enhancements
+## Contributor
 
-	•	Integrate real-time weather data.
-	•	Refine mutation and crossover strategies for better optimization.
-
-Contributors
-
-	•	Moonis Haider
+Moonis Haider
